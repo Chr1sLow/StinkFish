@@ -4,3 +4,6 @@
 *.exe
 *.o
 stinkfish
+
+# Claude Code worktrees
+.claude/worktrees/
