@@ -1,1 +1,6 @@
 .vscode/
+
+# Build output
+*.exe
+*.o
+stinkfish

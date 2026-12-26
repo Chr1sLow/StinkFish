@@ -117,7 +117,7 @@ typedef struct {
 typedef struct {
     int pieces[BRD_SQ_NUM];             // Board represenation
     S_PCETABLE PceTable;
-    int KingSq[2];                      // Keep track of square kings are in
+    int KingSq[2];                      // Keep track of square kings are in. Only White and Black. Not Both
     int side;                           // Keep track of which side to move next
     int enPas;                          // Keep track of en-passant square if exists (SQ120)
     int fiftyMove;                      // Fifty move rule counter

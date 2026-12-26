@@ -2,13 +2,13 @@
 #include <string.h>
 #include "defs.h"
 
-
 int CheckBoard(const S_BOARD *pos) {
     int t_pceNum[13] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     int t_bigPce[2] = {0, 0};
     int t_majPce[2] = {0, 0};
     int t_minPce[2] = {0, 0};
     int t_material[2] = {0, 0};
+    U64 seen = 0Ull;
 
     int index, sq64, t_piece, t_pce_num, sq120, color, pcount, numBits;
     U64 occupancy = 0Ull;
@@ -30,6 +30,8 @@ int CheckBoard(const S_BOARD *pos) {
     for (t_piece = wP; t_piece <= bK; ++t_piece) {
         for (t_pce_num = 0; t_pce_num < pos->pceNum[t_piece]; ++t_pce_num) {
             sq120 = pos->pList[t_piece][t_pce_num];
+            ASSERT(!(seen & (1Ull << SQ64(sq120))));
+            seen |= 1Ull << SQ64(sq120);
             ASSERT(pos->pieces[sq120] == t_piece);
         }
 
@@ -85,6 +87,11 @@ int CheckBoard(const S_BOARD *pos) {
         sq120 = SQ120(sq64);
         t_piece = pos->pieces[sq120];
         t_pceNum[t_piece]++;
+
+        if (t_piece == EMPTY) {
+            continue;
+        }
+
         color = PieceCol[t_piece];
 
         if (PieceBig[t_piece] == TRUE) {
@@ -105,9 +112,9 @@ int CheckBoard(const S_BOARD *pos) {
     }
 
 
-    ASSERT(pos->PceTable.piecesMap[WHITE] == t_pawns[WHITE] | t_knights[WHITE] | t_bishops[WHITE] | t_rooks[WHITE] | t_queens[WHITE] | (1Ull << pos->KingSq[WHITE]));
-    ASSERT(pos->PceTable.piecesMap[BLACK] == t_pawns[BLACK] | t_knights[BLACK] | t_bishops[BLACK] | t_rooks[BLACK] | t_queens[BLACK] | (1Ull << pos->KingSq[BLACK]));
-    ASSERT(pos->PceTable.piecesMap[BOTH] == t_pawns[BOTH] | t_knights[BOTH] | t_bishops[BOTH] | t_rooks[BOTH] | t_queens[BOTH] | (1Ull << pos->KingSq[BOTH]));
+    ASSERT(pos->PceTable.piecesMap[WHITE] == (t_pawns[WHITE] | t_knights[WHITE] | t_bishops[WHITE] | t_rooks[WHITE] | t_queens[WHITE] | (1Ull << SQ64(pos->KingSq[WHITE]))));
+    ASSERT(pos->PceTable.piecesMap[BLACK] == (t_pawns[BLACK] | t_knights[BLACK] | t_bishops[BLACK] | t_rooks[BLACK] | t_queens[BLACK] | (1Ull << SQ64(pos->KingSq[BLACK]))));
+    ASSERT(pos->PceTable.piecesMap[BOTH] == (t_pawns[BOTH] | t_knights[BOTH] | t_bishops[BOTH] | t_rooks[BOTH] | t_queens[BOTH] | (1Ull << SQ64(pos->KingSq[WHITE])) | (1Ull << SQ64(pos->KingSq[BLACK]))));
 
     for (index = 0; index < 5; ++index) {
         // Check piece count
@@ -483,6 +490,7 @@ void MirrorBoard(S_BOARD *pos) {
     pos->posKey = GeneratePosKey(pos);
 
     UpdateListMaterial(pos);
+    GenerateAttackTable(pos);
 
     ASSERT(CheckBoard(pos));
 }
