@@ -34,7 +34,7 @@ void HashNonSlide(S_BOARD *pos, const int pce) {
 }
 
 void HashSlide(S_BOARD *pos, const int pce) {
-    int pceNum = 0, sq120 = 0, sq64 = 0, index = 0, numBits = 0;
+    int pceNum = 0, sq120 = 0, sq64 = 0, index = 0;
     U64 occupancy = 0Ull;
     U64 t_attackTable = 0Ull;
 
@@ -44,19 +44,15 @@ void HashSlide(S_BOARD *pos, const int pce) {
         t_attackTable = 0Ull;
 
         if (IsBQ(pce)) {
-            numBits = CountBits(PotentialBlockersMask[BISHOP][sq64]);
-
             occupancy = PotentialBlockersMask[BISHOP][sq64] & pos->PceTable.piecesMap[BOTH];
-            index = (occupancy * MagicNumbers[BISHOP][sq64]) >> (64 - numBits);
+            index = (occupancy * MagicNumbers[BISHOP][sq64]) >> MagicShift[BISHOP][sq64];
 
             t_attackTable |= SlidingAttackTable[BISHOP][sq64][index];
         }
 
         if (IsRQ(pce)) {
-            numBits = CountBits(PotentialBlockersMask[ROOK][sq64]);
-
             occupancy = PotentialBlockersMask[ROOK][sq64] & pos->PceTable.piecesMap[BOTH];
-            index = (occupancy * MagicNumbers[ROOK][sq64]) >> (64 - numBits);
+            index = (occupancy * MagicNumbers[ROOK][sq64]) >> MagicShift[ROOK][sq64];
 
             t_attackTable |= SlidingAttackTable[ROOK][sq64][index];
         }

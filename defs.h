@@ -230,6 +230,7 @@ extern U64 Rays[8][64];
 extern U64 PotentialBlockersMask[2][64];
 extern U64 SlidingAttackTable[2][64][4096];
 extern U64 MagicNumbers[2][64];
+extern int MagicShift[2][64];
 extern int Mirror[64];
 extern const int PawnTable[64];
 extern const int KnightTable[64];

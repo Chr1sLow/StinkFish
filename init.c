@@ -42,6 +42,7 @@ S_OPTIONS EngineOptions[1];
 U64 PotentialBlockersMask[2][64];
 U64 SlidingAttackTable[2][64][4096];
 U64 MagicNumbers[2][64];
+int MagicShift[2][64];
 
 
 void InitEvalMasks() {
@@ -573,6 +574,7 @@ void InitMagicAttacks() {
         for (sq = 0; sq < 64; ++sq) {
             t_mask = PotentialBlockersMask[pce][sq];
             numBits = CountBits(t_mask);
+            MagicShift[pce][sq] = 64 - numBits;
             size = 1 << numBits;
 
             U64* occupancy = malloc(size * sizeof(U64));
