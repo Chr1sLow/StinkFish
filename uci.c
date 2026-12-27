@@ -136,7 +136,6 @@ void UCI_Loop(S_BOARD *pos, S_SEARCHINFO *info) {
     while (TRUE) {
         memset(&line[0], 0, sizeof(line));
         fflush(stdout);
-        printf("> ");
         if (!fgets(line, INPUTBUFFER, stdin)) {
             continue;
         }
