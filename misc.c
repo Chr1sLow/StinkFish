@@ -45,7 +45,7 @@ int InputWaiting() {
     }
     if (pipe) {
         if (!PeekNamedPipe(inh, NULL, 0, NULL, &dw, NULL)) {
-            return 1;
+            return GetLastError() == ERROR_BROKEN_PIPE;
         }
         return dw;
     } else {

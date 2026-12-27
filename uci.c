@@ -23,9 +23,7 @@ void ParseGo(char *line, S_SEARCHINFO *info, S_BOARD *pos) {
     char *ptrChar = NULL;
     info->timeset = FALSE;
 
-    if (ptrChar = strstr(line, "infinite")) {
-        ;
-    }
+    // "go infinite" needs no handling: with no time or depth given, we search until "stop".
 
     if ((ptrChar = strstr(line, "binc")) && pos->side == BLACK) {
         inc = atoi(ptrChar + 5);
@@ -67,7 +65,9 @@ void ParseGo(char *line, S_SEARCHINFO *info, S_BOARD *pos) {
         info->timeset = TRUE;
         time /= movestogo;
         time -= 50;
-        TimeAllocation(info, pos, &time);
+        if (movetime == -1) {
+            TimeAllocation(info, pos, &time);
+        }
         info->stoptime = info->starttime + time + inc;
     }
 
